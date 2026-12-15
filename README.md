@@ -1,0 +1,92 @@
+# Anti-D3 branes in the Klebanov-Strassler throat
+
+Code and data for the paper
+
+> S. Lüst, *How Many Anti-Branes Fit in a Klebanov-Strassler Throat?*
+
+It solves the equations of type IIB supergravity for anti-D3 branes smeared over the tip of the
+Klebanov-Strassler (KS) throat, as a boundary value problem between the tip and a cutoff in the
+Klebanov-Tseytlin region. The repository contains the solver, all solutions shown in the paper, and
+the scripts that turn them into the figures and numbers of the paper.
+
+## Requirements
+
+Python 3 with numpy, scipy, sympy, mpmath and matplotlib:
+
+    pip install -r requirements.txt
+
+## Reproducing the paper
+
+From the solutions in `data/`:
+
+    python3 plot_families.py          # Fig. 1
+    python3 plot_spiral_scaling.py    # Fig. 2
+    python3 plot_energy.py            # Fig. 3
+    python3 paper_numbers.py          # critical values, turning points, ratios
+
+The figures are written to `figures/`, which also holds the versions used in the paper.
+
+Number of tachyonic directions of a solution, and the energy compared with probe anti-branes:
+
+    python3 spectrum.py --solution data/ks1/regular.json
+    python3 energy.py --family ks
+
+## Computing solutions
+
+A single solution, here anti-branes on KS with ν = |N| / (g_s M²) = 0.005:
+
+    python3 solve_bvp.py --out ks.json
+    python3 solve_bvp.py --tip antid3 --nu 0.005 --start ks.json --out antid3.json
+
+A whole family, i.e. a regular solution and all anti-D3 solutions on it (this is how `data/` was made;
+about an hour per family):
+
+    python3 make_family.py --family ks --workers 4
+
+A test of the solver against the exact solution for D3 branes:
+
+    python3 test_d3.py
+
+Every script explains itself and its options with `--help`.
+
+## Data
+
+`data/ks`, `data/ks1`, `data/ks2`, `data/ks3` hold the families on KS and on the excited solutions
+KS_1, KS_2, KS_3:
+
+| File | Content |
+|---|---|
+| `regular.json` | the regular solution (ν = 0) |
+| `antid3_Phi0_<value>.json` | anti-D3 solutions, labelled by the tip value Φ₀ of the dilaton |
+| `singular.json` | the solution with singular tip, the endpoint of the family |
+
+Each file contains the solution, all settings and the command that produced it. Its entry `paper`
+gives ν, Φ₀ and τ₁ in the conventions of the paper.
+
+KS and its family are computed from scratch. The regular solutions KS_1, KS_2, KS_3 and one anti-D3
+solution on KS_1 are started from the files in `seeds/`, which were found with a search that is not
+part of this repository; the solver confirms them as solutions.
+
+## Conventions
+
+The paper factors P = √g_s M α′ / 4 out of the fields, so that neither g_s nor M appears in the
+equations and the solutions depend only on ν = |N_D3| / (g_s M²). The code works in the same
+normalisation: its fields x, y, p, A, f, k, F, Φ are those of the paper, and Φ → 0 in the UV.
+
+Details are in `ksthroat/conventions.py` and `ksthroat/bgh.py`. The equations of motion are derived
+from the ten-dimensional ansatz by the scripts in `derive/`; `derive/singular_tip.py` derives the
+singular tip and the exponents of the perturbations around it.
+
+The equations and any solution can also be loaded into Mathematica, see `mathematica/README.md`.
+
+Tachyon numbers in Fig. 1 follow the rule "number of the regular solution plus one per turning point
+passed". They were computed directly with `spectrum.py` for the four regular solutions and on the first
+two branches of the families on KS and KS_1. Deep inside a spiral `spectrum.py` cannot set up the
+fluctuation problem and says so.
+
+## License
+
+Code: GNU General Public License, version 3 or later (see `LICENSE`). Data in `data/` and `seeds/`:
+Creative Commons Attribution 4.0.
+
+The code was written with the assistance of Claude (Anthropic).

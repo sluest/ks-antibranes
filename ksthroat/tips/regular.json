@@ -1,0 +1,11 @@
+{
+  "name": "regular",
+  "description": "smooth tip (KS-like): the S^2 shrinks, the S^3 stays finite, no sources",
+  "log": {"A": "2/3", "p": "-1/6", "X": "1", "g": "1"},
+  "impose": {"cQ0": "0", "ca0": "-1", "ca1": "0", "cb0": "-1", "cb1": "0", "cg0": "0",
+             "ch10": "0", "ch20": "0", "ch21": "ch11", "ch22": "ch12", "cchi1": "0", "cchi2": "0",
+             "cX0": "-3*cp0"},
+  "K": 9,
+  "nmax": 4,
+  "free": ["cA0", "cchi0", "cPhi0", "cp0", "ch11", "ck3", "cf3", "ca2", "cb2"]
+}
