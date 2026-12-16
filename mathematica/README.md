@@ -11,8 +11,8 @@ Then in Mathematica:
     sol = Get["functions/antiD3.wl"];
 
     Plot[Phi[t] /. sol, {t, 0.0005, 10}]                      (* a function *)
-    ptEquations["E00"] /. sol /. t -> 1.5                      (* an equation (gives True/False) *)
-    ptExpr["E00"] /. sol /. t -> 1.5                           (* its left-hand side: the residual *)
+    ptEquations["E00"]                                        (* an equation *)
+    ptExpr["E00"] /. sol /. t -> 1.5                          (* its left-hand side: the residual *)
     LogLogPlot[Evaluate[ptRelative /@ {"E00", "E44", "dil"} /. sol], {t, 0.0005, 10}]   (* relative residuals *)
 
 The residual ptExpr itself grows near the tip, because the terms of the equations grow there; `ptRelative[name]`
