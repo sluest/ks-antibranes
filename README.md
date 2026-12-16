@@ -17,12 +17,13 @@ Python 3 with numpy, scipy, sympy, mpmath and matplotlib:
 
 ## Reproducing the paper
 
-From the solutions in `data/`:
+From the solutions in `data/`, these commands produce, in this order, Fig. 1, Fig. 2, Fig. 3, and the
+critical values, turning points and ratios quoted in the paper:
 
-    python3 plot_families.py          # Fig. 1
-    python3 plot_spiral_scaling.py    # Fig. 2
-    python3 plot_energy.py            # Fig. 3
-    python3 paper_numbers.py          # critical values, turning points, ratios
+    python3 plot_families.py
+    python3 plot_spiral_scaling.py
+    python3 plot_energy.py
+    python3 paper_numbers.py
 
 The figures are written to `figures/`, which also holds the versions used in the paper.
 
