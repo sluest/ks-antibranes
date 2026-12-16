@@ -33,7 +33,7 @@ Number of tachyonic directions of a solution, and the energy compared with probe
 
 ## Computing solutions
 
-A single solution, here anti-branes on KS with ν = |N| / (g_s M²) = 0.005:
+A single solution, here anti-branes on KS with $\nu = \lvert N\rvert/(g_s M^2) = 0.005$:
 
     python3 solve_bvp.py --out ks.json
     python3 solve_bvp.py --tip antid3 --nu 0.005 --start ks.json --out antid3.json
@@ -52,26 +52,26 @@ Every script explains itself and its options with `--help`.
 ## Data
 
 `data/ks`, `data/ks1`, `data/ks2`, `data/ks3` hold the families on KS and on the excited solutions
-KS_1, KS_2, KS_3:
+$\mathrm{KS}_1$, $\mathrm{KS}_2$, $\mathrm{KS}_3$:
 
 | File | Content |
 |---|---|
-| `regular.json` | the regular solution (ν = 0) |
-| `antid3_Phi0_<value>.json` | anti-D3 solutions, labelled by the tip value Φ₀ of the dilaton |
+| `regular.json` | the regular solution ($\nu = 0$) |
+| `antid3_Phi0_<value>.json` | anti-D3 solutions, labelled by the tip value $\Phi_0$ of the dilaton |
 | `singular.json` | the solution with singular tip, the endpoint of the family |
 
 Each file contains the solution, all settings and the command that produced it. Its entry `paper`
-gives ν, Φ₀ and τ₁ in the conventions of the paper.
+gives $\nu$, $\Phi_0$ and $\tau_1$ in the conventions of the paper.
 
-KS and its family are computed from scratch. The regular solutions KS_1, KS_2, KS_3 and one anti-D3
-solution on KS_1 are started from the files in `seeds/`, which were found with a search that is not
+KS and its family are computed from scratch. The regular solutions $\mathrm{KS}_1$, $\mathrm{KS}_2$, $\mathrm{KS}_3$ and one anti-D3
+solution on $\mathrm{KS}_1$ are started from the files in `seeds/`, which were found with a search that is not
 part of this repository; the solver confirms them as solutions.
 
 ## Conventions
 
-The paper factors P = √g_s M α′ / 4 out of the fields, so that neither g_s nor M appears in the
-equations and the solutions depend only on ν = |N_D3| / (g_s M²). The code works in the same
-normalisation: its fields x, y, p, A, f, k, F, Φ are those of the paper, and Φ → 0 in the UV.
+The paper factors $`P = \sqrt{g_s}\, M \alpha'/4`$ out of the fields, so that neither $g_s$ nor $M$ appears in the
+equations and the solutions depend only on $\nu = \lvert N_{\mathrm{D3}}\rvert/(g_s M^2)$. The code works in the same
+normalisation: its fields $x, y, p, A, f, k, F, \Phi$ are those of the paper, and $\Phi \to 0$ in the UV.
 
 Details are in `ksthroat/conventions.py` and `ksthroat/bgh.py`. The equations of motion are derived
 from the ten-dimensional ansatz by the scripts in `derive/`; `derive/singular_tip.py` derives the
@@ -81,7 +81,7 @@ The equations and any solution can also be loaded into Mathematica, see `mathema
 
 Tachyon numbers in Fig. 1 follow the rule "number of the regular solution plus one per turning point
 passed". They were computed directly with `spectrum.py` for the four regular solutions and on the first
-two branches of the families on KS and KS_1. Deep inside a spiral `spectrum.py` cannot set up the
+two branches of the families on KS and $\mathrm{KS}_1$. Deep inside a spiral `spectrum.py` cannot set up the
 fluctuation problem and says so.
 
 ## License
