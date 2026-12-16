@@ -27,9 +27,23 @@ critical values, turning points and ratios quoted in the paper:
 
 The figures are written to `figures/`, which also holds the versions used in the paper.
 
-Number of tachyonic directions of a solution, and the energy compared with probe anti-branes:
+Table I (spin-0 masses and number of tachyonic directions), one command per row, in the order of the
+table:
 
+    python3 spectrum.py --solution data/ks/regular.json
+    python3 spectrum.py --solution data/ks/antid3_Phi0_+0.0046.json
+    python3 spectrum.py --solution data/ks/antid3_Phi0_+0.3200.json
+    python3 spectrum.py --solution data/ks/antid3_Phi0_+0.3400.json
     python3 spectrum.py --solution data/ks1/regular.json
+    python3 spectrum.py --solution data/ks1/antid3_Phi0_-2.7162.json
+    python3 spectrum.py --solution data/ks2/regular.json
+
+Table II (overlaps between the modes of two solutions):
+
+    python3 mode_overlap.py --a data/ks/antid3_Phi0_+0.0046.json --b data/ks/antid3_Phi0_+0.3200.json
+
+The energy compared with probe anti-branes, as a table:
+
     python3 energy.py --family ks
 
 ## Computing solutions
