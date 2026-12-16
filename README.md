@@ -6,8 +6,8 @@ Code and data for the paper
 
 It solves the equations of type IIB supergravity for anti-D3 branes smeared over the tip of the
 Klebanov-Strassler (KS) throat, as a boundary value problem between the tip and a cutoff in the
-Klebanov-Tseytlin region. The repository contains the solver, all solutions shown in the paper, and
-the scripts that turn them into the figures and numbers of the paper.
+asymptotic Klebanov-Tseytlin region. The repository contains the solver, all solutions shown in
+the paper, and the scripts that turn them into the figures and numbers of the paper.
 
 ## Requirements
 
