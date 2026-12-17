@@ -2,7 +2,7 @@
 
 Code and data for the paper
 
-> S. Lüst, *How Many Anti-Branes Fit in a Klebanov-Strassler Throat?*
+> S. Lüst, *How Many Anti-Branes Fit in a Klebanov-Strassler Throat?*, [arXiv:2612.25294](https://arxiv.org/abs/2612.25294)
 
 It solves the equations of type IIB supergravity for anti-D3 branes smeared over the tip of the
 Klebanov-Strassler (KS) throat, as a boundary value problem between the tip and a cutoff in the
